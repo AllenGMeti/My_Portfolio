@@ -1,0 +1,146 @@
+/* =====================================================================
+   style.css  -  all the look of the site lives here.
+   Change colours in the two blocks just below. Everything else reads them.
+   ===================================================================== */
+
+/* ---------- Fonts (files are in the fonts/ folder) ---------- */
+@font-face { font-family: 'Maple Mono'; font-weight: 400; font-display: swap; src: url(fonts/MapleMono-400.woff2) format('woff2'); }
+@font-face { font-family: 'Maple Mono'; font-weight: 700; font-display: swap; src: url(fonts/MapleMono-700.woff2) format('woff2'); }
+@font-face { font-family: 'Fraunces';   font-weight: 600; font-display: swap; src: url(fonts/Fraunces-600.woff2)   format('woff2'); }
+
+/* ---------- Colours: "ink" (dark) is the default ---------- */
+:root {
+  --bg:    #000;      /* page background */
+  --panel: #0c0b0a;   /* cards and boxes */
+  --fg:    #e8e0d0;   /* main text */
+  --muted: #948d7f;   /* small grey text */
+  --line:  #2b2823;   /* borders and dividers */
+  --red:   #ee4a3c;   /* accent: labels, links, kanji tiles */
+  color-scheme: dark;
+}
+/* "paper" (light) theme, switched by the button in the top bar */
+:root[data-theme="light"] {
+  --bg:    #efe8da;
+  --panel: #f7f2e7;
+  --fg:    #14110d;
+  --muted: #625b4f;
+  --line:  #cfc5b1;
+  --red:   #a8231b;
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font: 13px/1.7 'Maple Mono', ui-monospace, monospace; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+button, input { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+section { scroll-margin-top: 16px; }
+
+/* Page column: 1080px wide, 16px side gutter (more on phones with notches) */
+.wrap {
+  max-width: 1080px;
+  margin: auto;
+  padding-block: 14px 40px;
+  padding-left:  max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;                       /* space between sections */
+}
+
+/* A rounded box used for the card, about, projects and contact */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.pad { padding: 22px; }
+
+/* ---------- Top bar ---------- */
+.bar { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; border: 1px solid var(--line); background: var(--panel); border-radius: 22px; padding: 8px 18px; }
+.bar nav { display: flex; gap: 16px; margin-right: auto; flex-wrap: wrap; }
+.seal { color: var(--red); font: 600 18px 'Noto Serif JP', serif; }
+
+/* ---------- Hero: banner + tagline ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; scroll-margin-top: 16px; }
+/* Banner size = screen width / number of text columns (90 wide, 44 stacked), capped at 19px */
+h1 pre { font: 400 10px/1.15 Menlo, Consolas, 'DejaVu Sans Mono', monospace; font-size: min(calc((100vw - 40px) / 90 / .61), 19px); color: var(--fg); overflow: hidden; }
+h1 .t { display: none; }           /* stacked banner is only shown on phones */
+.tag { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-block: 1px solid var(--line); padding: 6px 0; color: var(--muted); }
+.tag span:first-child { color: var(--red); }
+
+/* ---------- Details card ---------- */
+.card { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 22px; padding: 16px; }  /* 310px = portrait width */
+.info { min-width: 0; }
+.picbox { min-height: 380px; display: grid; }
+.pic { width: 100%; height: 100%; min-height: 0; contain: size; }
+
+/* Portrait: letters get lighter or darker through these 8 levels (l0 faint ... l7 solid) */
+.ascii svg { width: 100%; height: 100%; display: block; fill: var(--fg); font: 6px 'Maple Mono', ui-monospace, monospace; white-space: pre; font-variant-ligatures: none; stroke: var(--fg); stroke-width: .35; }
+.ascii .l0 { fill-opacity: .16; stroke-opacity: .16; }
+.ascii .l1 { fill-opacity: .25; stroke-opacity: .25; }
+.ascii .l2 { fill-opacity: .36; stroke-opacity: .36; }
+.ascii .l3 { fill-opacity: .48; stroke-opacity: .48; }
+.ascii .l4 { fill-opacity: .60; stroke-opacity: .60; }
+.ascii .l5 { fill-opacity: .73; stroke-opacity: .73; }
+.ascii .l6 { fill-opacity: .86; stroke-opacity: .86; }
+.ascii .l7 { fill-opacity: 1;   stroke-opacity: 1;   }
+/* two portraits: .ink for the dark theme, .paper for the light theme */
+.ascii .paper, :root[data-theme="light"] .ascii .ink { display: none; }
+:root[data-theme="light"] .ascii .paper { display: block; }
+
+/* Section headings inside the card (allen@biust, stack, hobbies, github) */
+.sub { display: flex; gap: 10px; align-items: center; font: 600 15px 'Fraunces', serif; margin: 10px 0 2px; }
+.sub:first-child { margin-top: 0; }
+.sub::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+
+/* One "label ........ value" line. The dots are drawn by CSS, so just write label and value. */
+.r { display: flex; gap: 1ch; line-height: 1.6; }
+.k { flex: none; width: 19ch; color: var(--red); white-space: nowrap; overflow: hidden; }
+.k::after { content: " ....................................................."; color: var(--line); }
+.v { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- Section headings (About, Projects, Contact) ---------- */
+h2 { display: flex; align-items: center; gap: 14px; font: 600 28px 'Fraunces', serif; margin-bottom: 18px; text-wrap: balance; }
+h2::after { content: ""; flex: 1; border-top: 1px solid var(--line); order: 2; }
+h2 small { order: 3; font: 12px 'Maple Mono', monospace; color: var(--muted); }
+.kj { font: 600 22px 'Noto Serif JP', serif; background: var(--red); color: var(--bg); width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; }
+
+/* ---------- About ---------- */
+.about { font: 600 clamp(18px, 2.6vw, 25px)/1.5 'Fraunces', serif; max-width: 46ch; }
+
+/* ---------- Projects ---------- */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }   /* 2 columns on desktop */
+.proj { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.proj:hover { border-color: var(--red); }
+.proj h3 { font: 600 23px 'Fraunces', serif; }
+.lab { color: var(--muted); font-size: 11px; }
+.proj pre { overflow-x: auto; border-block: 1px dashed var(--line); padding: 12px 0; font: 11px/1.35 'DejaVu Sans Mono', Menlo, Consolas, monospace; color: var(--muted); min-height: 76px; display: flex; align-items: center; }
+.role b { color: var(--red); font-weight: 400; margin-right: 1ch; }
+.go { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; overflow-wrap: anywhere; }
+.go a { border-bottom: 1px solid var(--red); }
+
+/* ---------- Contact + command box ---------- */
+.copy { color: var(--red); margin-left: 1ch; }
+.term { display: flex; gap: 1ch; padding: 14px 18px; margin-top: 16px; align-items: center; }
+.term label { color: var(--red); }
+.term input { flex: 1; min-width: 0; }
+.term input::placeholder { color: var(--muted); }
+#out { color: var(--muted); margin-top: 6px; min-height: 1.7em; }
+
+footer { border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); }
+
+/* ---------- Phones (760px and narrower) ---------- */
+@media (max-width: 760px) {
+  .grid, .card { grid-template-columns: minmax(0, 1fr); }   /* one column */
+  .picbox { min-height: 0; height: 340px; }                 /* portrait height on phones */
+  .k { width: 12ch; }
+  .k::after { content: none; }                              /* no dotted leaders on phones */
+  .r { margin-bottom: 3px; }
+  h1 .w { display: none; }                                  /* swap to the stacked banner */
+  h1 .t { display: block; font-size: min(calc((100vw - 40px) / 44 / .61), 19px); }
+  h2 { font-size: 23px; }
+  .proj pre { font-size: min(11px, 2.3vw); }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

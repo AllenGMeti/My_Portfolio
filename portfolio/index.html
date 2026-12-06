@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allen G Meti Portfolio</title>
+  <!-- Noto Serif JP is only used for the kanji marks. Remove this line and the page still works. -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="bar">
+    <a class="seal" href="#top" aria-label="Top" lang="ja">力</a>
+    <nav aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button id="theme" type="button">ink / paper</button>
+  </header>
+
+  <!-- ============ HERO: name banner, tagline, details card ============ -->
+  <div class="hero" id="top">
+    <h1 aria-label="Allen G Meti">
+      <!-- Wide banner (desktop) and stacked banner (phones). Keep the spacing exactly as it is. -->
+      <pre class="w" aria-hidden="true"> █████╗ ██╗     ██╗     ███████╗███╗   ██╗     ██████╗     ███╗   ███╗███████╗████████╗██╗
+██╔══██╗██║     ██║     ██╔════╝████╗  ██║    ██╔════╝     ████╗ ████║██╔════╝╚══██╔══╝██║
+███████║██║     ██║     █████╗  ██╔██╗ ██║    ██║  ███╗    ██╔████╔██║█████╗     ██║   ██║
+██╔══██║██║     ██║     ██╔══╝  ██║╚██╗██║    ██║   ██║    ██║╚██╔╝██║██╔══╝     ██║   ██║
+██║  ██║███████╗███████╗███████╗██║ ╚████║    ╚██████╔╝    ██║ ╚═╝ ██║███████╗   ██║   ██║
+╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝╚═╝  ╚═══╝     ╚═════╝     ╚═╝     ╚═╝╚══════╝   ╚═╝   ╚═╝</pre>
+      <pre class="t" aria-hidden="true"> █████╗ ██╗     ██╗     ███████╗███╗   ██╗
+██╔══██╗██║     ██║     ██╔════╝████╗  ██║
+███████║██║     ██║     █████╗  ██╔██╗ ██║
+██╔══██║██║     ██║     ██╔══╝  ██║╚██╗██║
+██║  ██║███████╗███████╗███████╗██║ ╚████║
+╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝╚═╝  ╚═══╝
+ ██████╗     ███╗   ███╗███████╗████████╗██╗
+██╔════╝     ████╗ ████║██╔════╝╚══██╔══╝██║
+██║  ███╗    ██╔████╔██║█████╗     ██║   ██║
+██║   ██║    ██║╚██╔╝██║██╔══╝     ██║   ██║
+╚██████╔╝    ██║ ╚═╝ ██║███████╗   ██║   ██║
+ ╚═════╝     ╚═╝     ╚═╝╚══════╝   ╚═╝   ╚═╝</pre>
+    </h1>
+
+    <p class="tag">
+      <span lang="ja">作って学ぶ · build to learn</span>
+        <span>full-stack developer · Palapye, Botswana (UTC+2)</span>
+    </p>
+
+    <!-- Details card. Each line is: label on the left, value on the right. Copy a line to add one. -->
+    <div class="panel card">
+      <div class="picbox">
+        <!-- The portrait is filled in by script.js from portrait.js -->
+        <div class="pic ascii" id="portrait" role="img" aria-label="ASCII portrait of Allen G Meti"></div>
+      </div>
+      <div class="info">
+                    <h3 class="sub">allen@biust</h3>
+          <div class="r"><span class="k">OS</span><span class="v">Arch Linux, Android</span></div>
+          <div class="r"><span class="k">Uptime</span><span class="v">Still up</span></div>
+          <div class="r"><span class="k">Host</span><span class="v">Botswana International University of Science and Technology</span></div>
+          <div class="r"><span class="k">Kernel</span><span class="v">BSc Computer Science and Software Engineering Student</span></div>
+          <div class="r"><span class="k">IDE</span><span class="v">VS Code, Neovim</span></div>
+
+          <h3 class="sub">stack</h3>
+          <div class="r"><span class="k">Programming</span><span class="v">C, C++, Python, JavaScript, TypeScript, Java, SQL</span></div>
+          <div class="r"><span class="k">Frameworks</span><span class="v">React, React Native, Express, Node.js, Tailwind, Vite</span></div>
+          <div class="r"><span class="k">Data</span><span class="v">Firestore, PostgreSQL, MySQL</span></div>
+          <div class="r"><span class="k">Tools</span><span class="v">Git, pnpm, Vercel, Render</span></div>
+          <div class="r"><span class="k">Markup</span><span class="v">HTML, CSS, JSON, LaTeX</span></div>
+          <div class="r"><span class="k">Spoken</span><span class="v">English, Setswana</span></div>
+
+          <h3 class="sub">hobbies</h3>
+          <div class="r"><span class="k">Software</span><span class="v">Linux ricing, web development</span></div>
+          <div class="r"><span class="k">Hardware</span><span class="v">Overclocking, undervolting</span></div>
+
+          <h3 class="sub">github</h3>
+          <div class="r"><span class="k">Repos</span><span class="v">15 (contributed to 22)</span></div>
+          <div class="r"><span class="k">Commits</span><span class="v">378</span></div>
+          <div class="r"><span class="k">Stars</span><span class="v">1</span></div>
+          <div class="r"><span class="k">Followers</span><span class="v">6</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <h2><span class="kj" lang="ja" aria-hidden="true">私</span><span>About</span><small>01</small></h2>
+    <div class="panel pad">
+      <p class="about">I build full-stack web and mobile apps while studying computer science at BIUST. I work terminal-first on Linux, and I enjoy ricing it almost as much as shipping on it.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS: copy one <article> block to add a project ============ -->
+  <section id="projects">
+    <h2><span class="kj" lang="ja" aria-hidden="true">作</span><span>Projects</span><small>02</small></h2>
+    <div class="grid">
+
+        <article class="panel proj">
+          <p class="lab">01 // react · typescript · firebase</p>
+          <h3>Growth Beyond Books</h3>
+          <p>Youth empowerment and community learning platform.</p>
+          <pre aria-hidden="true">[ public site ]──┐
+                 ├──[ express api ]──[ firestore ]
+[ admin cms   ]──┘</pre>
+          <p class="role"><b>my part</b> Full-stack development, including backend security hardening and admin CMS fixes.</p>
+          <p class="go">
+            <a href="https://growthbeyondbooks.org" target="_blank" rel="noopener">growthbeyondbooks.org ↗</a>
+          </p>
+        </article>
+
+        <article class="panel proj">
+          <p class="lab">02 // react native · react · node</p>
+          <h3>BOOKaCRIB</h3>
+          <p>Guesthouse discovery platform with a web admin portal and a mobile app.</p>
+          <pre aria-hidden="true">[ mobile app  ]──┐
+                 ├──[ node api ]──[ firestore ]
+[ web admin   ]──┘</pre>
+          <p class="role"><b>my part</b> Team leader of an 8-person group. Worked on the backend, mobile app and web app.</p>
+          <p class="go">
+            <a href="https://boo-ka-crib-guesthouse-discovery-pl.vercel.app/" target="_blank" rel="noopener">web app ↗</a>
+          </p>
+        </article>
+
+        <article class="panel proj">
+          <p class="lab">03 // react · express · postgresql</p>
+          <h3>Re-Mmogo</h3>
+          <p>Management platform for Motshelo (stokvel) savings groups.</p>
+          <pre aria-hidden="true">[ loan request ]──[ every signatory ]──[ approved ]</pre>
+          <p class="role"><b>my part</b> Built and managed it, with all-signatory loan approval and JWT sign-in.</p>
+          <p class="go">
+            <a href="https://re-mmogo-rho.vercel.app" target="_blank" rel="noopener">live demo ↗</a>
+            <a href="https://github.com/AllenGMeti/Re-Mmogo" target="_blank" rel="noopener">source code ↗</a>
+          </p>
+        </article>
+
+        <article class="panel proj">
+          <p class="lab">04 // react · express · mysql</p>
+          <h3>Task Manager</h3>
+          <p>Task management web app built for university coursework.</p>
+          <pre aria-hidden="true">[ react + vite ]──[ express ]──[ mysql ]</pre>
+          <p class="role"><b>my part</b> Built and deployed it across Vercel, Render and Railway.</p>
+          <p class="go">
+            <a href="https://my-manager-alpha.vercel.app" target="_blank" rel="noopener">live demo ↗</a>
+            <a href="https://github.com/AllenGMeti/Task-Manager-Web-App" target="_blank" rel="noopener">source code ↗</a>
+          </p>
+        </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <h2><span class="kj" lang="ja" aria-hidden="true">縁</span><span>Contact</span><small>03</small></h2>
+    <div class="panel pad">
+        <div class="r"><span class="k">Email</span><span class="v"><a href="mailto:metiallen027@gmail.com">metiallen027@gmail.com</a><button class="copy" id="copy" type="button">[copy]</button></span></div>
+        <div class="r"><span class="k">GitHub</span><span class="v"><a href="https://github.com/AllenGMeti" target="_blank" rel="noopener">github.com/AllenGMeti</a></span></div>
+        <div class="r"><span class="k">LinkedIn</span><span class="v"><a href="https://linkedin.com/in/allen-goabaone-meti-9935a2372" target="_blank" rel="noopener">Allen Goabaone Meti</a></span></div>
+    </div>
+
+    <!-- Little command box. The commands are listed in script.js. -->
+    <form class="panel term" id="term">
+      <label for="cmdline">allen $</label>
+      <input id="cmdline" autocomplete="off" autocapitalize="off" placeholder="type help">
+    </form>
+    <p id="out" role="status"></p>
+  </section>
+
+  <footer>
+    <span>© Allen G Meti</span>
+    <span>styled after the Ryoku desktop</span>
+  </footer>
+
+</div>
+
+<script src="portrait.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
